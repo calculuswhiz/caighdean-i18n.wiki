@@ -17,4 +17,10 @@ After this an effort was made to find a replacement. This replacement needed to 
 - Output HTML
 - Allow markup in translation keys.
 
-I found that the best fit for this task was Pug.
+At first, I found that the best fit for this task was Pug. For a while, this pages were generated with it. However, I eventually found that it had some drawbacks too:
+
+- While the indentation-based blocks saved boilerplate code, it also led to readability issues. It was very easy to lose track of the nesting level, especially in larger documents.
+- It was slow. After switching to bun and trying a TSX text-only (no React) approach, I found that the performance improved significantly.
+- It was also easy to forget which language context you were in (in mixins, for example). Sometimes the JS syntax did not behave as expected.
+
+The current build system uses Bun + kitajs/html + TSX, which sped the document generation time up by 35.5x (4400ms to 125ms).
